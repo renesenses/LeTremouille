@@ -179,10 +179,19 @@ if ($errors) {
 }
 
 // --- Soirées complètes (même liste que soireesCompletes dans script.js) ---
-const SOIREES_COMPLETES = ['2026-10-10', '2026-10-16', '2026-10-22', '2026-10-23', '2026-11-20', '2026-12-05'];
+const SOIREES_COMPLETES = ['2026-10-10', '2026-10-16', '2026-10-22', '2026-10-23', '2026-11-20', '2026-12-05', '2026-12-24'];
 if (in_array($date, SOIREES_COMPLETES, true) && $time >= '19:00') {
     http_response_code(409);
     exit(json_encode(['error' => 'Soirée complète']));
+}
+
+// --- Fermetures complètes, midi et soir (même liste que fermetures dans script.js) ---
+const FERMETURES = [['2026-12-25', '2026-12-26'], ['2026-12-30', '2027-01-01']];
+foreach (FERMETURES as [$debut, $fin]) {
+    if ($date >= $debut && $date <= $fin) {
+        http_response_code(409);
+        exit(json_encode(['error' => 'Restaurant fermé à cette date']));
+    }
 }
 
 // --- Format date in French ---

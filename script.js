@@ -79,7 +79,7 @@ const dateInfo = document.getElementById('dateInfo');
 const allTimeOptions = Array.from(timeSelect.querySelectorAll('option'));
 
 // Soirées complètes (format YYYY-MM-DD)
-const soireesCompletes = ['2026-03-27', '2026-07-10', '2026-09-18', '2026-09-25', '2026-09-28', '2026-10-01', '2026-10-10', '2026-10-16', '2026-10-22', '2026-10-23', '2026-11-20', '2026-12-05'];
+const soireesCompletes = ['2026-03-27', '2026-07-10', '2026-09-18', '2026-09-25', '2026-09-28', '2026-10-01', '2026-10-10', '2026-10-16', '2026-10-22', '2026-10-23', '2026-11-20', '2026-12-05', '2026-12-24'];
 
 // Soirées privatisées pour un événement avec billetterie : message et lien à la place du créneau du soir
 const soireesEvenement = {
@@ -98,7 +98,10 @@ const soireesEvenement = {
 })();
 
 // Fermetures complètes (congés) : plages de dates [debut, fin] incluses, midi et soir
-const fermetures = [];
+const fermetures = [
+    { debut: '2026-12-25', fin: '2026-12-26' },
+    { debut: '2026-12-30', fin: '2027-01-01' },
+];
 
 function estFerme(dateStr) {
     return fermetures.some(f => dateStr >= f.debut && dateStr <= f.fin);
